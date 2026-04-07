@@ -46,10 +46,27 @@ export default function HomePage() {
     <>
       {/* ===== HERO ===== */}
       <section className="relative flex min-h-screen items-center overflow-hidden">
-        {/* Background */}
-        <div className="absolute inset-0 z-0">
+        {/* Background 1 */}
+        <div className="absolute inset-0 z-0 hidden md:block">
           <Image
             src="/assets/granel.png"
+            alt="Grãos, castanhas e vitaminas naturais"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover"
+            quality={85}
+          />
+          {/* Overlay lateral: escurece a esquerda onde ficam os textos */}
+          <div className="pointer-events-none absolute inset-0 bg-linear-to-r from-black/55 via-black/65 to-black/20" />
+          {/* Overlay vertical: escurece topo (navbar) e rodapé do hero */}
+          <div className="pointer-events-none absolute inset-0 bg-linear-to-b from-black/60 via-transparent to-black/40" />
+        </div>
+
+        {/* Background 2 */}
+        <div className="absolute inset-0 z-0 md:hidden flex">
+          <Image
+            src="/assets/fundo-principal.png"
             alt="Grãos, castanhas e vitaminas naturais"
             fill
             priority
@@ -67,7 +84,7 @@ export default function HomePage() {
         <div className="bg-brand-accent/10 absolute top-20 right-10 h-72 w-72 rounded-full blur-3xl" />
         <div className="absolute right-32 bottom-20 h-48 w-48 rounded-full bg-white/5 blur-2xl" />
 
-        <div className="relative z-10 mx-auto max-w-7xl px-4 pb-16 backdrop-blur-xs sm:px-6 lg:rounded-3xl lg:px-8 lg:pt-20 lg:shadow-xl lg:shadow-black/20">
+        <div className="relative z-10 mx-auto pt-1 max-w-7xl px-4 md:pb-30 pb-4 backdrop-blur-xs sm:px-6 lg:rounded-3xl lg:px-8 md:pt-20 lg:shadow-xl lg:shadow-black/20">
           <div className="max-w-2xl">
             {/* Badge */}
             <div className="animate-fade-in mb-6 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-sm font-medium text-green-300 backdrop-blur-sm">
@@ -122,7 +139,7 @@ export default function HomePage() {
         </div>
 
         {/* Scroll indicator */}
-        <div className="animate-fade-in absolute bottom-8 left-1/2 flex -translate-x-1/2 flex-col items-center gap-2.5 pt-9 backdrop-blur-xs lg:px-52">
+        <div className="animate-fade-in absolute bottom-8 left-1/2 flex -translate-x-1/2 flex-col items-center gap-2.5 pt-9 backdrop-blur-xs px-70">
           <span className="text-sm font-medium tracking-[0.3em] text-white/30 uppercase">
             Rolar
           </span>
