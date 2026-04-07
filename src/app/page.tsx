@@ -139,7 +139,7 @@ export default function HomePage() {
         </div>
 
         {/* Scroll indicator */}
-        <div className="animate-fade-in absolute bottom-16 md:bottom-10 left-1/2 flex -translate-x-1/2 flex-col items-center gap-2.5 pt-5 shadow-xl shadow-black/20 backdrop-blur-xs px-70">
+        <div className="animate-fade-in absolute bottom-12 md:bottom-10 left-1/2 flex -translate-x-1/2 flex-col items-center gap-2.5 pt-5 shadow-xl shadow-black/20 backdrop-blur-xs px-70">
           <span className="text-sm font-medium tracking-[0.3em] text-white/30 uppercase">
             Rolar
           </span>
