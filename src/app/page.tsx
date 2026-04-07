@@ -84,7 +84,7 @@ export default function HomePage() {
         <div className="bg-brand-accent/10 absolute top-20 right-10 h-72 w-72 rounded-full blur-3xl" />
         <div className="absolute right-32 bottom-20 h-48 w-48 rounded-full bg-white/5 blur-2xl" />
 
-        <div className="relative z-10 mx-auto max-w-7xl px-4 md:pb-30 pb-4 backdrop-blur-xs sm:px-6 lg:rounded-3xl lg:px-8 md:pt-20 md:shadow-xl md:shadow-black/20">
+        <div className="relative z-10 mx-auto max-w-7xl px-4 md:pb-30 pb-0 backdrop-blur-xs sm:px-6 lg:rounded-3xl lg:px-8 md:pt-20 md:shadow-xl md:shadow-black/20">
           <div className="max-w-2xl">
             {/* Badge */}
             <div className="animate-fade-in mb-6 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-sm font-medium text-green-300 backdrop-blur-sm">
