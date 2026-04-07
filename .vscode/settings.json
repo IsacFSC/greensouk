@@ -1,0 +1,21 @@
+{
+  "diffEditor.codeLens": true,
+  "git.confirmSync": false,
+  "git.autofetch": true,
+  "explorer.confirmDelete": false,
+  "workbench.iconTheme": "material-icon-theme",
+  "github.copilot.nextEditSuggestions.enabled": true,
+  "redhat.telemetry.enabled": true,
+  "prisma.hidePrisma6Prompts": true,
+  "chat.editing.confirmEditRequestRemoval": false,
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "files.autoSave": "afterDelay",
+  "files.autoSaveDelay": 1000,
+  "editor.formatOnSave": true,
+  "prettier.enableDebugLogs": false,
+  "prettier.printWidth": 80,
+  "prettier.maxFileSize": 700000,
+  "prettier.proseWrap": "always",
+  "css.validate": false,
+  "css.lint.unknownAtRules": "ignore"
+}
