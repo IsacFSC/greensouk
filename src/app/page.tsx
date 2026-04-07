@@ -84,7 +84,7 @@ export default function HomePage() {
         <div className="bg-brand-accent/10 absolute top-20 right-10 h-72 w-72 rounded-full blur-3xl" />
         <div className="absolute right-32 bottom-20 h-48 w-48 rounded-full bg-white/5 blur-2xl" />
 
-        <div className="relative z-10 mx-auto pt-1 max-w-7xl px-4 md:pb-30 pb-4 backdrop-blur-xs sm:px-6 lg:rounded-3xl lg:px-8 md:pt-20 lg:shadow-xl lg:shadow-black/20">
+        <div className="relative z-10 mx-auto max-w-7xl px-4 md:pb-30 pb-4 backdrop-blur-xs sm:px-6 lg:rounded-3xl lg:px-8 md:pt-20 md:shadow-xl md:shadow-black/20">
           <div className="max-w-2xl">
             {/* Badge */}
             <div className="animate-fade-in mb-6 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-sm font-medium text-green-300 backdrop-blur-sm">
@@ -113,11 +113,11 @@ export default function HomePage() {
             >
               <Link
                 href="/catalogo"
-                className="btn-primary w-full justify-center px-7 py-3.5 text-base sm:w-auto"
+                className="btn-primary w-full justify-center md:px-7 px-4 py-2 md:py-3.5 text-base sm:w-auto"
               >
                 Ver produtos
                 <svg
-                  className="h-4 w-4"
+                  className="h-6 w-6"
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"
@@ -132,14 +132,14 @@ export default function HomePage() {
               </Link>
               <WhatsAppStoreButton
                 label="Fale no WhatsApp"
-                className="w-full justify-center px-7 py-3.5 text-base sm:w-auto"
+                className="w-full justify-center md:px-7 px-4 py-2 md:py-3.5 text-base sm:w-auto"
               />
             </div>
           </div>
         </div>
 
         {/* Scroll indicator */}
-        <div className="animate-fade-in absolute bottom-8 left-1/2 flex -translate-x-1/2 flex-col items-center gap-2.5 pt-9 backdrop-blur-xs px-70">
+        <div className="animate-fade-in absolute bottom-16 md:bottom-10 left-1/2 flex -translate-x-1/2 flex-col items-center gap-2.5 pt-5 shadow-xl shadow-black/20 backdrop-blur-xs px-70">
           <span className="text-sm font-medium tracking-[0.3em] text-white/30 uppercase">
             Rolar
           </span>
@@ -399,7 +399,7 @@ export default function HomePage() {
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
             <AnimatedSection direction="left" className="relative">
-              <div className="relative h-80 overflow-hidden rounded-3xl shadow-2xl ring-1 ring-white/10 lg:h-125">
+              <div className="relative h-80 overflow-hidden rounded-3xl shadow-xl ring-1 ring-white/10 lg:h-125">
                 <Image
                   src="/assets/fundo-principal.png"
                   alt="Equipe GreenSouk cuidando dos produtos"

@@ -38,7 +38,7 @@ export default function Navbar() {
         }`}
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex h-16 items-center justify-between lg:h-22">
+          <div className="flex h-16 items-center justify-between md:h-22">
             {/* Logo */}
             <Link
               href="/"
