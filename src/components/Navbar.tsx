@@ -126,7 +126,7 @@ export default function Navbar() {
 
         {/* Mobile Menu */}
         <div
-          className={`overflow-hidden border-t border-gray-100 bg-emerald-100 transition-all duration-300 lg:hidden ${
+          className={`overflow-hidden border-t border-gray-100 bg-emerald-700 transition-all duration-300 lg:hidden ${
             isMobileOpen ? "max-h-96 opacity-100" : "max-h-0 opacity-0"
           }`}
         >
@@ -137,8 +137,8 @@ export default function Navbar() {
                 href={link.href}
                 className={`block rounded-xl px-4 py-3 text-sm font-medium transition-colors ${
                   pathname === link.href
-                    ? "bg-teal-200 text-green-900"
-                    : "hover:text-brand-primary text-gray-600 hover:bg-gray-50"
+                    ? "bg-emerald-800 text-green-200"
+                    : "hover:text-emerald-300 text-white"
                 }`}
               >
                 {link.label}

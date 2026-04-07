@@ -74,7 +74,7 @@ export default function StoreMap({
       target="_blank"
       rel="noopener noreferrer"
       aria-label={`Abrir ${name} no Google Maps`}
-      className="group relative block"
+      className="group relative isolate block"
     >
       {/* Container do mapa */}
       <div
