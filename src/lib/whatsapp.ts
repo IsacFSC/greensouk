@@ -1,6 +1,6 @@
-export const WHATSAPP_NUMBER = "5567991234567";
-export const WHATSAPP_STORE_1 = "5567991234567";
-export const WHATSAPP_STORE_2 = "5567987654321";
+export const WHATSAPP_NUMBER = "5567981460154";
+export const WHATSAPP_STORE_1 = "5567981460154";
+export const WHATSAPP_STORE_2 = "5567999779718";
 
 export function buildWhatsAppUrl(
   phone: string,

@@ -1,9 +1,15 @@
 import "./globals.css";
 import type { Metadata } from "next";
-import { Inter, Playfair_Display } from "next/font/google";
+import { Inter, Playfair_Display, Quicksand } from "next/font/google";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
+
+const quicksand = Quicksand({
+  subsets: ["latin"],
+  weight: ["400", "700"], // O '700' seria o ideal para simular o peso da logo
+  variable: "--font-quicksand",
+});
 
 const inter = Inter({
   subsets: ["latin"],
@@ -49,7 +55,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="pt-BR" className={`${inter.variable} ${playfair.variable}`}>
+    <html
+      lang="pt-BR"
+      className={`${inter.variable} ${playfair.variable} ${quicksand.variable}`}
+    >
       <body className="bg-brand-bg font-sans text-gray-800 antialiased">
         <Navbar />
         <main>{children}</main>

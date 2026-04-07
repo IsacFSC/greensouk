@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, useEffect } from "react";
 import WhatsAppStoreButton from "@/components/WhatsAppStoreButton";
+import Image from "next/image";
 
 const navLinks = [
   { href: "/", label: "Início" },
@@ -33,19 +34,28 @@ export default function Navbar() {
         className={`fixed top-0 right-0 left-0 z-50 transition-all duration-300 ${
           isScrolled
             ? "bg-black/55 shadow-lg backdrop-blur-md"
-            : "shadow-none backdrop-blur-none bg-teal-950"
+            : "bg-teal-950 shadow-none backdrop-blur-none"
         }`}
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex h-16 items-center justify-between lg:h-20">
+          <div className="flex h-22 items-center justify-between lg:h-22">
             {/* Logo */}
-            <Link href="/" className="group flex items-center gap-2.5">
-              <span className="font-display text-brand-accent group-hover:text-brand-secondary text-3xl font-bold transition-colors">
-                Green
+            <Link
+              href="/"
+              className="group col block items-center justify-center gap-2.5"
+            >
+              <Image
+                src="/brand/logo-greensouk.jpg"
+                alt="Grãos, castanhas e vitaminas naturais"
+                width={50}
+                height={50}
+                className="mx-auto rounded-full object-cover"
+              />
+              {/* <span className="font-quicksand text-brand-accent group-hover:text-brand-secondary text-3xl font-bold transition-colors">               Green
                 <span className="text-3xl text-teal-100 group-hover:text-teal-300">
                   Souk
                 </span>
-              </span>
+              </span> */}
               <span className="bg-brand-light text-brand-primary hidden items-center rounded-full px-2 py-0.5 text-xs font-medium sm:inline-flex">
                 Mercado Natural
               </span>
@@ -138,7 +148,7 @@ export default function Navbar() {
                 className={`block rounded-xl px-4 py-3 text-sm font-medium transition-colors ${
                   pathname === link.href
                     ? "bg-emerald-800 text-green-200"
-                    : "hover:text-emerald-300 text-white"
+                    : "text-white hover:text-emerald-300"
                 }`}
               >
                 {link.label}

@@ -50,7 +50,7 @@ const team = [
 
 export default function AboutPage() {
   return (
-    <div className="pt-20 bg-teal-950">
+    <div className="bg-teal-950 pt-20">
       {/* ===== HERO ===== */}
       <section className="bg-brand-primary relative overflow-hidden py-14 sm:py-20 lg:py-28">
         <div className="bg-hero-pattern absolute inset-0 opacity-5" />

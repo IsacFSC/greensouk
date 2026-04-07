@@ -4,7 +4,6 @@ import AnimatedSection from "@/components/AnimatedSection";
 import ProductCard from "@/components/ProductCard";
 import WhatsAppStoreButton from "@/components/WhatsAppStoreButton";
 import { products, categories } from "@/lib/products";
-import { buildWhatsAppUrl, WHATSAPP_NUMBER } from "@/lib/whatsapp";
 
 const featuredProducts = products.filter((p) => p.badge).slice(0, 4);
 
@@ -50,7 +49,7 @@ export default function HomePage() {
         {/* Background */}
         <div className="absolute inset-0 z-0">
           <Image
-            src="/assets/fundo-principal.png"
+            src="/assets/granel.png"
             alt="Grãos, castanhas e vitaminas naturais"
             fill
             priority
