@@ -45,7 +45,7 @@ export default function HomePage() {
   return (
     <>
       {/* ===== HERO ===== */}
-    <section className="relative flex min-h-[100dvh] items-center overflow-hidden">
+    <section className="relative flex min-h-dvh items-center overflow-hidden">
       {/* Background Único com Art Direction */}
       <div className="absolute inset-0 z-0">
         <Image
@@ -61,7 +61,7 @@ export default function HomePage() {
           alt="Grãos e castanhas"
           fill
           priority
-          className="object-cover md:hidden blur-xs" // Mostra só no desktop
+          className="object-cover md:hidden blur-[1.5px]" // Mostra só no desktop
           quality={80}
         />
         
@@ -116,7 +116,7 @@ export default function HomePage() {
 
       {/* Scroll indicator */}
         <div className="animate-fade-in absolute bottom-10 left-1/2 flex -translate-x-1/2 flex-col items-center gap-2.5 pt-5 shadow-xl shadow-black/20 px-70">
-          <span className="text-sm font-medium tracking-[0.3em] text-white/30 uppercase">
+          <span className="text-sm font-medium tracking-[0.3em] text-white/60 rounded-tl-4xl rounded-br-4xl px-2.5 uppercase backdrop-blur-lg shadow-lg shadow-black/30">
             Rolar
           </span>
           <div className="flex flex-col items-center -space-y-1.5">

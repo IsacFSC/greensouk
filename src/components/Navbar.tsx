@@ -95,6 +95,24 @@ export default function Navbar() {
               />
             </div>
 
+            {/* Nome da loja principal*/}
+            <div className="mx-auto flex items-baseline justify-center lg:hidden">
+              <span className="font-national-park justify-baseline text-[16px] font-bold text-white">
+                G
+              </span>
+              <span className="font-baloo2 justify-baseline text-[22px] font-semibold text-white">
+                r
+              </span>
+              <span className="font-national-park justify-baseline text-[20px] font-semibold text-white">
+                ee
+              </span>
+              <span className="font-baloo2 justify-baseline text-[22px] font-semibold text-white">
+                n
+              </span>
+              <span className="text-md font-quicksand font-semibold text-green-200">
+                SOUK
+              </span>
+            </div>
             {/* Mobile Toggle */}
             <button
               onClick={() => setIsMobileOpen(!isMobileOpen)}

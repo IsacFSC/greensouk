@@ -1,14 +1,22 @@
 import "./globals.css";
 import type { Metadata } from "next";
-import { Inter, Playfair_Display, Quicksand } from "next/font/google";
+import { Inter, Playfair_Display, Quicksand, Baloo_2 } from "next/font/google";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
 
+const baloo2 = Baloo_2({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-baloo2-var",
+  display: "swap",
+});
+
 const quicksand = Quicksand({
   subsets: ["latin"],
-  weight: ["400", "700"], // O '700' seria o ideal para simular o peso da logo
-  variable: "--font-quicksand",
+  weight: ["400", "700"],
+  variable: "--font-quicksand-var",
+  display: "swap",
 });
 
 const inter = Inter({
@@ -57,7 +65,7 @@ export default function RootLayout({
   return (
     <html
       lang="pt-BR"
-      className={`${inter.variable} ${playfair.variable} ${quicksand.variable}`}
+      className={`${inter.variable} ${playfair.variable} ${quicksand.variable} ${baloo2.variable}`}
     >
       <body className="bg-brand-bg font-sans text-gray-800 antialiased">
         <Navbar />

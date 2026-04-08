@@ -42,35 +42,58 @@ function CatalogContent() {
       </div>
 
       {/* Search + Filters */}
-      <div className="mb-6 space-y-4 sm:mb-8">
-        {/* Search bar */}
-        <div className="relative max-w-sm">
-          <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4">
-            <svg
-              className="h-4 w-4 text-gray-400"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
-              />
-            </svg>
+      <div className="mb-6 space-y-3 sm:mb-8">
+        {/* Search bar + dropdown mobile lado a lado */}
+        <div className="block gap-2">
+          <div className="relative flex-1">
+            <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4">
+              <svg
+                className="h-4 w-4 text-gray-400"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+                />
+              </svg>
+            </div>
+            <input
+              type="search"
+              placeholder="Buscar produto..."
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              className="focus:ring-brand-accent w-full mb-2 rounded-xl border border-white/15 bg-white/5 py-2.5 pr-4 pl-10 text-sm text-white transition-shadow placeholder:text-gray-500 focus:border-transparent focus:ring-2 focus:outline-none"
+            />
           </div>
-          <input
-            type="search"
-            placeholder="Buscar produto..."
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            className="focus:ring-brand-accent w-full rounded-xl border border-white/15 bg-white/5 py-2.5 pr-4 pl-10 text-sm text-white transition-shadow placeholder:text-gray-500 focus:border-transparent focus:ring-2 focus:outline-none"
-          />
+
+          {/* Dropdown de categoria — só no mobile */}
+          <div className="sm:hidden">
+            <select
+              value={activeCategory}
+              onChange={(e) =>
+                setActiveCategory(e.target.value as Category | "todos")
+              }
+              className="h-full w-full rounded-xl border border-white/15 bg-white/5 px-3 py-2.5 text-sm text-white focus:border-transparent focus:ring-2 focus:ring-emerald-500 focus:outline-none"
+            >
+              {categories.map((cat) => (
+                <option
+                  key={cat.value}
+                  value={cat.value}
+                  className="bg-gray-900 text-white"
+                >
+                  {cat.emoji} {cat.label}
+                </option>
+              ))}
+            </select>
+          </div>
         </div>
 
-        {/* Category filters */}
-        <div className="flex flex-wrap gap-2">
+        {/* Pill filters — só no sm+ */}
+        <div className="hidden flex-wrap gap-2 sm:flex">
           {categories.map((cat) => (
             <button
               key={cat.value}
@@ -90,9 +113,13 @@ function CatalogContent() {
 
       {/* Products Grid */}
       {filtered.length > 0 ? (
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4">
           {filtered.map((product, i) => (
-            <AnimatedSection key={product.id} delay={Math.min(i * 60, 400)}>
+            <AnimatedSection
+              key={product.id}
+              delay={Math.min(i * 60, 400)}
+              className="h-full"
+            >
               <ProductCard product={product} />
             </AnimatedSection>
           ))}
