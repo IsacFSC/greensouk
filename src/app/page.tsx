@@ -45,101 +45,77 @@ export default function HomePage() {
   return (
     <>
       {/* ===== HERO ===== */}
-      <section className="relative flex min-h-screen items-center overflow-hidden">
-        {/* Background 1 */}
-        <div className="absolute inset-0 z-0 hidden md:block">
-          <Image
-            src="/assets/granel.png"
-            alt="Grãos, castanhas e vitaminas naturais"
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover"
-            quality={85}
-          />
-          {/* Overlay lateral: escurece a esquerda onde ficam os textos */}
-          <div className="pointer-events-none absolute inset-0 bg-linear-to-r from-black/55 via-black/65 to-black/20" />
-          {/* Overlay vertical: escurece topo (navbar) e rodapé do hero */}
-          <div className="pointer-events-none absolute inset-0 bg-linear-to-b from-black/60 via-transparent to-black/40" />
-        </div>
+    <section className="relative flex min-h-[100dvh] items-center overflow-hidden">
+      {/* Background Único com Art Direction */}
+      <div className="absolute inset-0 z-0">
+        <Image
+          src="/assets/granel.png" // Mobile default
+          alt="Grãos e castanhas"
+          fill
+          priority
+          className="hidden object-cover md:block" // Mostra só no mobile
+          quality={80}
+        />
+        <Image
+          src="/assets/granel.png" // Desktop
+          alt="Grãos e castanhas"
+          fill
+          priority
+          className="object-cover md:hidden blur-xs" // Mostra só no desktop
+          quality={80}
+        />
+        
+        {/* Overlays Otimizados: Gradiente radial no mobile ajuda na leitura centralizada */}
+        <div className="absolute inset-0 bg-black/50 md:bg-linear-to-r md:from-black/70 md:via-black/40 md:to-transparent" />
+        <div className="absolute inset-0 bg-linear-to-b from-black/60 via-transparent to-black/60" />
+      </div>
 
-        {/* Background 2 */}
-        <div className="absolute inset-0 z-0 md:hidden flex">
-          <Image
-            src="/assets/fundo-principal.png"
-            alt="Grãos, castanhas e vitaminas naturais"
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover"
-            quality={85}
-          />
-          {/* Overlay lateral: escurece a esquerda onde ficam os textos */}
-          <div className="pointer-events-none absolute inset-0 bg-linear-to-r from-black/55 via-black/65 to-black/20" />
-          {/* Overlay vertical: escurece topo (navbar) e rodapé do hero */}
-          <div className="pointer-events-none absolute inset-0 bg-linear-to-b from-black/60 via-transparent to-black/40" />
-        </div>
+      {/* Decorative elements - Escondidos no mobile para limpar o visual */}
+      <div className="bg-brand-accent/10 absolute top-20 right-10 h-72 w-72 rounded-full blur-3xl hidden md:block" />
 
-        {/* Decorative circles */}
-        <div className="bg-brand-accent/10 absolute top-20 right-10 h-72 w-72 rounded-full blur-3xl" />
-        <div className="absolute right-32 bottom-20 h-48 w-48 rounded-full bg-white/5 blur-2xl" />
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-6 lg:px-8">
+        <div className="max-w-2xl text-center md:text-left"> {/* Centralizado no mobile */}
+          
+          {/* Badge: Menor no mobile para não ocupar 3 linhas */}
+          <div className="animate-fade-in mb-6 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-medium text-green-300 backdrop-blur-md md:text-sm">
+            <span className="bg-brand-accent h-2 w-2 animate-pulse rounded-full" />
+            Mercado Natural em Campo Grande
+          </div>
 
-        <div className="relative z-10 mx-auto max-w-7xl px-4 md:pb-30 pb-0 backdrop-blur-xs sm:px-6 lg:rounded-3xl lg:px-8 md:pt-20 md:shadow-xl md:shadow-black/20">
-          <div className="max-w-2xl">
-            {/* Badge */}
-            <div className="animate-fade-in mb-6 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-sm font-medium text-green-300 backdrop-blur-sm">
-              <span className="bg-brand-accent animate-pulse-slow h-2 w-2 rounded-full" />
-              Mercado Natural em Campo Grande – MS
-            </div>
+          <h1 className="font-display animate-slide-up mb-4 text-4xl font-extrabold leading-[1.1] text-white sm:text-5xl lg:text-7xl">
+            Natureza que <br className="hidden md:block" />
+            <span className="text-brand-accent">nutre e cura.</span>
+          </h1>
 
-            <h1 className="font-display animate-slide-up mb-6 text-4xl leading-[1.1] font-bold text-white sm:text-5xl lg:text-6xl">
-              Natureza que
-              <span className="text-brand-accent block">nutre, cura</span>e
-              inspira.
-            </h1>
+          <p className="animate-slide-up mx-auto mb-8 max-w-lg text-base leading-relaxed text-gray-200 md:mx-0 md:text-xl">
+            Do campo à sua mesa — suplementos, grãos e pães selecionados. 
+            <span className="hidden sm:inline"> Qualidade premium com preços acessíveis.</span>
+          </p>
 
-            <p
-              className="animate-slide-up mb-8 max-w-xl text-lg leading-relaxed text-gray-200"
-              style={{ animationDelay: "0.1s" }}
+          {/* Ações: Empilhadas no mobile, lado a lado no desktop */}
+          <div className="animate-slide-up flex flex-col gap-4 sm:flex-row sm:justify-center md:justify-start">
+            <Link
+              href="/catalogo"
+              className="btn-primary flex w-fit md:w-auto mx-auto md:mx-0 h-14 items-center justify-center gap-2 rounded-xl text-lg font-bold md:h-12 md:px-8 md:text-base"
+               // Garantia de navegação mesmo com JS desativado
             >
-              Do campo à sua mesa — suplementos, chás, grãos, pães integrais e
-              temperos selecionados com carinho. Qualidade premium com preços
-              acessíveis.
-            </p>
-
-            <div
-              className="animate-slide-up flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4"
-              style={{ animationDelay: "0.2s" }}
-            >
-              <Link
-                href="/catalogo"
-                className="btn-primary w-full justify-center md:px-7 px-4 py-2 md:py-3.5 text-base sm:w-auto"
-              >
-                Ver produtos
-                <svg
-                  className="h-6 w-6"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M13 7l5 5m0 0l-5 5m5-5H6"
-                  />
-                </svg>
-              </Link>
-              <WhatsAppStoreButton
-                label="Fale no WhatsApp"
-                className="w-full justify-center md:px-7 px-4 py-2 md:py-3.5 text-base sm:w-auto"
-              />
-            </div>
+              Ver produtos
+              <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
+            </Link>
+            
+            <WhatsAppStoreButton
+              label="Fale conosco"
+              className="flex h-14 items-center justify-center rounded-xl border border-white/30 bg-white/5 text-lg font-semibold text-white backdrop-blur-md md:h-12 md:px-8 md:text-base"
+              // Garantia de navegação mesmo com JS desativado
+            />
           </div>
         </div>
+      </div>
 
-        {/* Scroll indicator */}
-        <div className="animate-fade-in absolute bottom-12 md:bottom-10 left-1/2 flex -translate-x-1/2 flex-col items-center gap-2.5 pt-5 shadow-xl shadow-black/20 backdrop-blur-xs px-70">
+      {/* Scroll indicator */}
+        <div className="animate-fade-in absolute bottom-10 left-1/2 flex -translate-x-1/2 flex-col items-center gap-2.5 pt-5 shadow-xl shadow-black/20 px-70">
           <span className="text-sm font-medium tracking-[0.3em] text-white/30 uppercase">
             Rolar
           </span>
@@ -185,7 +161,8 @@ export default function HomePage() {
             </svg>
           </div>
         </div>
-      </section>
+    </section>
+
 
       {/* ===== STATS ===== */}
       <section className="bg-brand-primary py-8 text-white sm:py-10">
