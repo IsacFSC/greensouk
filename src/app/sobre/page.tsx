@@ -50,11 +50,11 @@ const team = [
 
 export default function AboutPage() {
   return (
-    <div className="bg-teal-950 pt-20">
+    <div className="overflow-x-hidden bg-teal-950 pt-20">
       {/* ===== HERO ===== */}
       <section className="bg-brand-primary relative overflow-hidden py-14 sm:py-20 lg:py-28">
         <div className="bg-hero-pattern absolute inset-0 opacity-5" />
-        <div className="bg-brand-accent/10 absolute top-0 right-0 h-96 w-96 rounded-full blur-3xl" />
+        <div className="bg-brand-accent/10 absolute top-0 right-0 h-48 w-48 rounded-full border-4 border-red-600 blur-3xl" />
 
         <div className="relative mx-auto max-w-4xl px-4 text-center sm:px-6">
           <AnimatedSection>
@@ -189,7 +189,7 @@ export default function AboutPage() {
       </section>
 
       {/* ===== MISSION / VISION / VALUES ===== */}
-      <section className="bg-gray-950 py-14 sm:py-20 lg:py-24">
+      <section className="overflow-hidden bg-gray-950 py-14 sm:py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <AnimatedSection className="mb-10 text-center sm:mb-14">
             <h2 className="section-title text-white">
@@ -257,7 +257,7 @@ export default function AboutPage() {
       </section>
 
       {/* ===== DIFFERENTIALS ===== */}
-      <section className="bg-gray-950 py-14 sm:py-20 lg:py-24">
+      <section className="overflow-hidden bg-gray-950 py-14 sm:py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid items-center gap-12 lg:grid-cols-2">
             <AnimatedSection direction="left">

@@ -32,6 +32,9 @@ const playfair = Playfair_Display({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL ?? "https://greensouk.vercel.app/",
+  ),
   title: {
     default: "GreenSouk — Mercado Natural | Produtos Orgânicos e Naturais",
     template: "%s | GreenSouk Mercado Natural",
@@ -54,6 +57,18 @@ export const metadata: Metadata = {
     type: "website",
     locale: "pt_BR",
     siteName: "GreenSouk Mercado Natural",
+    images: [
+      {
+        url: "/brand/logo-greensouk.jpg",
+        width: 1200,
+        height: 630,
+        alt: "GreenSouk — Mercado Natural",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    images: ["/brand/logo-greensouk.jpg"],
   },
 };
 
